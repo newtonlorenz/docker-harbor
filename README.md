@@ -6,7 +6,7 @@ Harbor discovers the web apps running on your Docker host and brings them togeth
 
 ![Harbor desktop app library with fictional demo projects](docs/desktop.png)
 
-The screenshot uses fictional demo data. Harbor is a self-hosted app launcher, not the CNCF Harbor container registry.
+The screenshot uses fictional demo data. [See the phone layout](docs/mobile.png) for the mobile app library. Harbor is a self-hosted app launcher, not the CNCF Harbor container registry.
 
 ## What it does
 
@@ -39,7 +39,7 @@ You need Docker with Compose, a hostname with a trusted TLS certificate, and acc
 
 2. Edit `.env`. Set `HARBOR_HOST` to your device's full Tailscale hostname and `HARBOR_BIND_IP` to its Tailscale IPv4 address. Leave the project name as `harbor` unless you need a different Compose project name.
 
-3. Enable HTTPS for your tailnet and generate the certificate. Substitute the **same actual hostname** you placed in `.env`:
+3. Before enabling HTTPS, choose a machine name that contains no sensitive information. Tailscale certificates publish the full device hostname in public Certificate Transparency logs; this discloses the name, not access to the device. Read [Tailscale’s explanation](https://tailscale.com/docs/how-to/set-up-https-certificates#machine-names-in-the-public-ledger). If you change the machine name, update `HARBOR_HOST` in `.env` to match before continuing. Enable HTTPS for your tailnet and generate the certificate using the **same actual hostname**:
 
    ```sh
    tailscale cert --cert-file private/harbor.crt --key-file private/harbor.key YOUR_HOSTNAME.ts.net
